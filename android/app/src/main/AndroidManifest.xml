@@ -14,7 +14,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
-        android:label="ambientalmonitor_app"
+        android:label="GeoPáramo"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

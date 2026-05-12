@@ -146,6 +146,16 @@ class _LoginScreenState extends State<LoginScreen> {
                 decoration: InputDecoration(
                   hintText: 'Correo electrónico',
                   prefixIcon: const Icon(Icons.email),
+                  // Borde normal (sin tocar)
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    borderSide: const BorderSide(color: Color(0xFF1B4332), width: 1.5),
+                  ),
+                  // Borde activo (al escribir)
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    borderSide: const BorderSide(color: Color(0xFFA0522D), width: 2),
+                  ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -171,6 +181,16 @@ class _LoginScreenState extends State<LoginScreen> {
                       });
                     },
                   ),
+                  // Borde normal (sin tocar)
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    borderSide: const BorderSide(color: Color(0xFF1B4332), width: 1.5),
+                  ),
+                  // Borde activo (al escribir)
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    borderSide: const BorderSide(color: Color(0xFFA0522D), width: 2),
+                  ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -185,7 +205,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 onPressed: _isLoading ? null : _handleLogin,
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),
-                  backgroundColor: Colors.green.shade600,
+                  backgroundColor: const Color(0xFF1B4332),
+                  foregroundColor: Colors.white, 
                   disabledBackgroundColor: Colors.grey.shade400,
                 ),
                 child: _isLoading

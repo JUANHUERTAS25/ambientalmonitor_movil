@@ -44,6 +44,14 @@ class _HomeScreenState extends State<HomeScreen> {
         title: const Text('Monitoreo Ambiental'),
         centerTitle: true,
         elevation: 2,
+        backgroundColor: const Color(0xFF1B4332), // Verde Bosque Profundo
+        iconTheme: const IconThemeData(color: Colors.white), // Íconos (como el sync) en blanco
+        titleTextStyle: const TextStyle(
+          color: Colors.white, // Texto en blanco
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+        ),
+        actionsIconTheme: const IconThemeData(color: Colors.white), // Ícono del menú popup en blanco
         actions: [
           // Indicador de sincronización
           Padding(
@@ -57,7 +65,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         height: 24,
                         child: CircularProgressIndicator(
                           valueColor: AlwaysStoppedAnimation<Color>(
-                            Theme.of(context).primaryColor,
+                            Colors.white,
                           ),
                           strokeWidth: 2,
                         ),
@@ -138,6 +146,11 @@ class _HomeScreenState extends State<HomeScreen> {
             _selectedIndex = index;
           });
         },
+        backgroundColor: const Color(0xFF1B4332), // Verde Bosque Profundo
+        selectedItemColor: Colors.white,          // Ícono activo resaltado
+        unselectedItemColor: Colors.white60,      // Íconos inactivos apagados
+        type: BottomNavigationBarType.fixed,      // Evita animaciones raras al cambiar
+        elevation: 8,
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.camera),

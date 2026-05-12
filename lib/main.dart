@@ -54,6 +54,7 @@ class MyApp extends StatelessWidget {
         ),
       ],
       child: MaterialApp(
+        debugShowCheckedModeBanner: false,
         title: 'Monitoreo Ambiental',
         theme: ThemeData(
           primarySwatch: Colors.green,

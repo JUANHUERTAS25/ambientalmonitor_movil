@@ -399,13 +399,14 @@ class _CaptureScreenState extends State<CaptureScreen> {
                           ),
                         const SizedBox(height: 12),
 
-                        // Botón capturar
+                        // Botón capturar foto
                         ElevatedButton.icon(
                           onPressed: formProvider.isSaving ? null : _takePicture,
                           icon: const Icon(Icons.camera),
                           label: const Text('Tomar Foto'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blue.shade600,
+                            backgroundColor: const Color(0xFFA0522D),
+                            foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 12),
                           ),
                         ),
@@ -479,7 +480,8 @@ class _CaptureScreenState extends State<CaptureScreen> {
                           icon: const Icon(Icons.my_location),
                           label: const Text('Capturar Ubicación'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.green.shade600,
+                            backgroundColor: const Color(0xFFA0522D),
+                            foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 12),
                           ),
                         ),
@@ -520,6 +522,15 @@ class _CaptureScreenState extends State<CaptureScreen> {
                                 },
                           decoration: InputDecoration(
                             hintText: 'Selecciona una categoría',
+                            enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8),
+                            borderSide: const BorderSide(color: Color(0xFF1B4332), width: 1.5), // Verde Bosque Profundo
+                            ),
+                           // Borde activo (cuando el usuario hace tap para abrir la lista)
+                            focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8),
+                            borderSide: const BorderSide(color: Color(0xFFA0522D), width: 2), // Marrón Frailejón
+                            ),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),
                             ),
@@ -553,9 +564,16 @@ class _CaptureScreenState extends State<CaptureScreen> {
                           enabled: !formProvider.isSaving,
                           decoration: InputDecoration(
                             hintText: 'Describe lo que observas...',
-                            border: OutlineInputBorder(
+                            filled: true,
+                            fillColor: const Color(0xFFE9EDC9).withOpacity(0.4),
+                            border: OutlineInputBorder(                              
                               borderRadius: BorderRadius.circular(8),
+                              borderSide: BorderSide.none,
                             ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8),
+                              borderSide: const BorderSide(color: Color(0xFF1B4332), width: 2), // Verde Bosque Profundo
+                              ),
                           ),
                         ),
                       ],
@@ -577,6 +595,11 @@ class _CaptureScreenState extends State<CaptureScreen> {
                               },
                         icon: const Icon(Icons.clear),
                         label: const Text('Limpiar'),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: const Color(0xFF1B4332), // 🟢 Cambia el color de la letra y el ícono
+                          side: const BorderSide(color: Color(0xFF1B4332)), // 🟢 Cambia el color de la línea del borde
+                          padding: const EdgeInsets.symmetric(vertical: 12), // Mantiene el tamaño equilibrado
+                        ),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -596,7 +619,8 @@ class _CaptureScreenState extends State<CaptureScreen> {
                             : const Icon(Icons.save),
                         label: const Text('Guardar'),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.green.shade600,
+                          backgroundColor: const Color(0xFFA0522D),
+                          foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(vertical: 12),
                         ),
                       ),
